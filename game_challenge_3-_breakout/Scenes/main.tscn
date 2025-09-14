@@ -1,0 +1,154 @@
+[gd_scene load_steps=10 format=3 uid="uid://k3o3o5eshmwb"]
+
+[ext_resource type="PackedScene" uid="uid://btev3y5podgfe" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dvwdpu8kvad4y" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://codggg1wnfsgg" path="res://Scenes/ball.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://63wmdrc2uaxd" path="res://Scenes/block.tscn" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://chrlskjhkxjs0" path="res://Assets/Dark-Blue-Background-Wallpapers.jpg" id="3_kry3j"]
+[ext_resource type="Texture2D" uid="uid://bg5t0tvcpkbsw" path="res://Assets/more_breakout_pieces.png" id="6_21xkr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjgbg"]
+size = Vector2(12, 659)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bo1nx"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
+size = Vector2(1151, 20)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jjvhh")
+block_scene = ExtResource("3_8gbba")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.564706, 0.580392, 0.588235, 0.631373)
+position = Vector2(579, 336)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("3_kry3j")
+
+[node name="Paddle" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(578, 600)
+
+[node name="Boundaries" type="Node2D" parent="."]
+
+[node name="LeftWall" type="StaticBody2D" parent="Boundaries"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftWall"]
+position = Vector2(-6, 319.5)
+shape = SubResource("RectangleShape2D_jjgbg")
+
+[node name="RightWall" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(1162, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightWall"]
+position = Vector2(-4.45, 319.5)
+shape = SubResource("RectangleShape2D_jjgbg")
+
+[node name="Ceiling" type="StaticBody2D" parent="Boundaries"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Ceiling"]
+position = Vector2(573, -11)
+shape = SubResource("RectangleShape2D_bo1nx")
+
+[node name="Floor" type="Area2D" parent="Boundaries" groups=["Deadzone"]]
+position = Vector2(581, 649)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Floor" groups=["Deadzone"]]
+position = Vector2(-5.5, 5)
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="Ball" parent="." instance=ExtResource("2_bo1nx")]
+position = Vector2(579, 582.135)
+
+[node name="BlockContainer" type="Node2D" parent="."]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 645.0
+
+[node name="Score" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_top = -49.0
+offset_bottom = 2.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Health1" type="Sprite2D" parent="Control"]
+position = Vector2(19, 627)
+scale = Vector2(2, 2)
+texture = ExtResource("6_21xkr")
+region_enabled = true
+region_rect = Rect2(384, 136, 8, 8)
+
+[node name="Health2" type="Sprite2D" parent="Control"]
+position = Vector2(37, 627)
+scale = Vector2(2, 2)
+texture = ExtResource("6_21xkr")
+region_enabled = true
+region_rect = Rect2(384, 136, 8, 8)
+
+[node name="Health3" type="Sprite2D" parent="Control"]
+position = Vector2(55, 627)
+scale = Vector2(2, 2)
+texture = ExtResource("6_21xkr")
+region_enabled = true
+region_rect = Rect2(384, 136, 8, 8)
+
+[node name="GameOver" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOver_text" type="Label" parent="GameOver"]
+process_mode = 3
+visible = false
+layout_mode = 0
+offset_left = 405.0
+offset_top = 175.0
+offset_right = 766.0
+offset_bottom = 266.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 66
+text = "GAMEOVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="You WIN" type="Label" parent="GameOver"]
+visible = false
+layout_mode = 0
+offset_left = 418.0
+offset_top = 175.0
+offset_right = 779.0
+offset_bottom = 266.0
+theme_override_font_sizes/font_size = 66
+text = "YOU WIN!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="GameOver"]
+process_mode = 2
+visible = false
+layout_mode = 0
+offset_left = 509.0
+offset_top = 293.0
+offset_right = 685.0
+offset_bottom = 378.0
+theme_override_font_sizes/font_size = 56
+text = "RETRY"
+
+[connection signal="ball_lives" from="Ball" to="." method="_on_ball_ball_lives"]
+[connection signal="pressed" from="GameOver/RetryButton" to="." method="_on_retry_button_pressed"]

@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://bm4m1iudrc034"]
+
+[ext_resource type="Texture2D" uid="uid://chrlskjhkxjs0" path="res://Assets/Dark-Blue-Background-Wallpapers.jpg" id="1_28flt"]
+[ext_resource type="Script" uid="uid://dhw31odo1pvcb" path="res://Scripts/main_menu.gd" id="1_48xlc"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_48xlc")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.564706, 0.580392, 0.588235, 0.631373)
+position = Vector2(579, 336)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("1_28flt")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="title" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 156.0
+offset_right = 792.0
+offset_bottom = 274.0
+theme_override_font_sizes/font_size = 86
+text = "BREAKOUT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 319.0
+offset_right = 632.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 40
+text = "PLAY"
+
+[node name="quitButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 420.0
+offset_right = 632.0
+offset_bottom = 505.0
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+
+[connection signal="pressed" from="Control/playButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Control/quitButton" to="." method="_on_quit_button_pressed"]

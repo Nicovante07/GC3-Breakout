@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://codggg1wnfsgg"]
+
+[ext_resource type="Texture2D" uid="uid://bg5t0tvcpkbsw" path="res://Assets/more_breakout_pieces.png" id="1_d60mj"]
+[ext_resource type="Script" uid="uid://lybkh6rmrann" path="res://Scripts/ball.gd" id="1_ij5cq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d60mj"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ij5cq"]
+radius = 9.0
+
+[node name="Ball" type="CharacterBody2D" groups=["Ball"]]
+script = ExtResource("1_ij5cq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_d60mj")
+region_enabled = true
+region_rect = Rect2(400, 128, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_d60mj")
+
+[node name="Detection" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+shape = SubResource("CircleShape2D_ij5cq")
